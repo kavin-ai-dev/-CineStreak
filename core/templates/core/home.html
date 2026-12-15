@@ -1,0 +1,75 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="{% static 'accounts/appearance-init.js' %}"></script>
+  <meta name="theme-color" content="#101015">
+  <meta name="description" content="CineStreak — your cinema, your story, your circle.">
+  <title>CineStreak — Your cinema. Your story.</title>
+  <link rel="stylesheet" href="{% static 'core/style.css' %}">
+  <script src="{% static 'core/home.js' %}" defer></script>
+<link rel="stylesheet" href="{% static 'library/experience.css' %}"><script src="{% static 'library/art.js' %}" defer></script><link rel="stylesheet" href="{% static 'accounts/phase6.css' %}"><script defer src="{% static 'accounts/phase6.js' %}"></script>{% include 'core/pwa_head96.html' %}</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="shell nav">
+    <div class="cs-brand-group">{% include 'accounts/settings_menu.html' %}<a class="brand" href="#main" aria-label="CineStreak home"><span class="brand-icon" aria-hidden="true">▰</span>cine<span>streak.</span></a></div>
+    <nav aria-label="Main navigation"><a href="#streak">Streak</a><a href="#journey">Journey</a><a href="#circle">Circle</a></nav>
+    {% if user.is_authenticated %}<a class="nav-cta" href="{% url 'accounts:dashboard' %}">My cinema space ↗</a>{% else %}<a class="nav-cta" href="{% url 'accounts:register' %}">Join CineStreak ↗</a>{% endif %}
+  </div>
+{% include 'core/navigation961.html' %}</header>
+<main id="main" class="shell">
+  <section class="hero cs-home" aria-labelledby="hero-title" data-home-art="{% url 'library:home_art' %}"><div class="cs-home-collage" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> YOUR CINEMA SOCIAL CLUB</p>
+      <h1 id="hero-title">More than<br>just <em>movies.</em></h1>
+      <p class="hero-desc">Every story stays with you. Build your cinema identity, keep your streak alive and discover what your friends love.</p>
+      <div class="hero-actions"><a class="button primary" href="#streak">Explore your streak <span aria-hidden="true">↗</span></a><a class="subtle-link" href="#circle">Find your circle <span aria-hidden="true">↓</span></a></div>
+      <p class="small-note">Product preview · No account needed to explore.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="film-frame frame-back"><div class="frame-image image-orbit"></div><span>01 / THE UNKNOWN</span></div>
+      <div class="film-frame frame-front"><div class="frame-image image-desert"></div><span>02 / AFTER THE SUN</span></div>
+      <div class="art-tag"><span class="tag-spark">✦</span><span>Good stories.<br><strong>Better together.</strong></span></div>
+    </div>
+  </section>
+  <div class="section-top"><div><p class="eyebrow">THE DAILY CUT</p><h2>Your cinema, in motion.</h2></div><span class="preview-label">INTERACTIVE PREVIEW</span></div>
+  <div class="dashboard">
+    <section class="panel streak-panel" id="streak" aria-labelledby="streak-title">
+      <div class="panel-top"><span class="section-kicker">01 / YOUR STREAK</span><span class="pill" id="streak-status">Today is open</span></div>
+      <div class="streak-main">
+        <div class="flame-wrap" aria-hidden="true"><svg viewBox="0 0 100 120" width="84" height="100"><defs><linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd28a"/><stop offset=".55" stop-color="#ff8a48"/><stop offset="1" stop-color="#ea472e"/></linearGradient></defs><path fill="url(#fire)" d="M53 5C59 30 89 43 90 73c1 26-17 43-40 43S8 98 9 75c1-19 13-31 20-44 1 13 7 17 10 12C48 28 53 17 53 5Z"/><path fill="#ffe6a9" d="M51 66c3 13 17 20 17 33 0 10-8 17-18 17-11 0-19-7-19-17 0-11 13-21 20-33Z"/></svg></div>
+        <div><h2 id="streak-title"><span id="streak-count">28</span><span class="days"> days</span></h2><p id="streak-message" aria-live="polite">One small cinema moment today.</p></div>
+      </div>
+      <div class="week" aria-label="Illustrative weekly activity">
+        <div><span>M</span><span class="day done" aria-label="Monday complete">✓</span></div><div><span>T</span><span class="day done" aria-label="Tuesday complete">✓</span></div><div><span>W</span><span class="day done" aria-label="Wednesday complete">✓</span></div><div><span>T</span><span class="day done" aria-label="Thursday complete">✓</span></div><div><span>F</span><span class="day done" aria-label="Friday complete">✓</span></div><div><span>S</span><span class="day today" id="today-cell" aria-label="Saturday open">✦</span></div><div><span>S</span><span class="day" aria-label="Sunday upcoming">·</span></div>
+      </div>
+      <div class="streak-bottom"><span>Personal best <strong id="best">28 days</strong></span><span>Next milestone <strong>30 days</strong></span></div>
+      <button class="button primary wide" id="log-demo" type="button">Log a sample activity <span aria-hidden="true">+</span></button>
+      <div class="demo-note"><span>Demo only · No activity is saved.</span><button class="reset" id="reset-demo" type="button" hidden>Reset</button></div>
+    </section>
+    <section class="panel journey-panel" id="journey" aria-labelledby="journey-title">
+      <div class="panel-top"><span class="section-kicker">02 / YOUR JOURNEY</span><span class="pill">Sample watchlist</span></div>
+      <h3 id="journey-title">Continue the story.</h3>
+      <div class="posters">
+        <article class="poster-card"><div class="poster image-orbit" role="img" aria-label="Abstract space artwork"><span>THE<br>UNKNOWN</span></div><h4>The Unknown</h4><p>S1 · E4 of 8</p><progress value="4" max="8" aria-label="The Unknown episode progress"></progress></article>
+        <article class="poster-card"><div class="poster image-desert" role="img" aria-label="Abstract desert sunset artwork"><span>AFTER<br>THE SUN</span></div><h4>After the Sun</h4><p>S2 · E6 of 8</p><progress value="6" max="8" aria-label="After the Sun episode progress"></progress></article>
+        <article class="poster-card"><div class="poster image-rain" role="img" aria-label="Abstract rainy city artwork"><span>BLUE<br>HOUR</span></div><h4>Blue Hour</h4><p>S1 · E2 of 6</p><progress value="2" max="6" aria-label="Blue Hour episode progress"></progress></article>
+      </div>
+      <p class="journey-note">Illustrative homepage preview. Sign in to track real titles in Discover.</p>
+    </section>
+  </div>
+  <section id="circle" class="circle-section" aria-labelledby="circle-title">
+    <div class="section-top"><div><p class="eyebrow">MORE THAN A WATCHLIST</p><h2 id="circle-title">Stories bring us together.</h2></div></div>
+    <div class="feature-grid">
+      <article class="panel feature"><div class="feature-icon" aria-hidden="true">◎</div><p class="section-kicker">03 / CINEMA CIRCLE</p><h3>Find your people.</h3><p>Share what you're watching and discover your next favourite through friends.</p><span class="feature-status">Planned</span></article>
+      <article class="panel feature"><div class="feature-icon" aria-hidden="true">↗</div><p class="section-kicker">04 / CINEMA IMPACT</p><h3>Pass the story on.</h3><p>See which recommendations inspire your friends to discover something new.</p><span class="feature-status">Planned</span></article>
+      <article class="panel feature"><div class="feature-icon" aria-hidden="true">◇</div><p class="section-kicker">05 / SPOILER SHIELD</p><h3>Your pace. Your plot.</h3><p>Keep tagged spoilers hidden until you reach the relevant episode. Save your guesses for the reveal.</p><span class="feature-status">Planned</span></article>
+    </div>
+  </section>
+</main>
+<footer class="shell footer"><span class="brand">cine<span>streak.</span></span><p>Made for the love of stories.</p><span>Development preview · v0.3.4 · <a href="{% url 'library:credits' %}">TMDB credits</a></span><a class="pwa96-footer-link" href="{% url 'core:pwa_install' %}">Install CineStreak</a></footer>
+</body>
+</html>

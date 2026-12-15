@@ -1,0 +1,38 @@
+from django.urls import path
+from .perf091 import timed
+from . import views, reviews, discovery54, daily55, premiere60, guides80, watchorder81, intelligence92, rank93
+app_name='library'
+urlpatterns=[
+    path('watch-order/<str:kind>/<int:tmdb_id>/',timed(watchorder81.title_order),name='watch_order'),
+    path('guides/curated/<slug:slug>/',watchorder81.curated,name='watch_curated'),
+    path('guides/suggestions/',timed(guides80.guide_suggestions),name='guide_suggestions'),
+    path('guides/',guides80.index,name='guides'),
+    path('guides/<slug:slug>/',guides80.detail,name='guide_detail'),
+    path('',timed(views.discover),name='discover'),
+    path('daily/edition/',timed(daily55.edition),name='daily_edition'),
+    path('daily/feed/<str:name>/',timed(daily55.feed),name='daily_feed'),
+    path('charts/',discovery54.charts,name='charts'),
+    path('charts/rank-finder/chart/',timed(rank93.chart_search),name='rank_chart_search'),
+    path('charts/rank-finder/catalogue/',timed(rank93.catalogue_search),name='rank_catalogue_search'),
+    path('charts/rank-finder/',timed(rank93.finder),name='rank_finder'),
+    path('charts/global/',timed(intelligence92.global_charts),name='global92'),
+    path('tv/<int:tmdb_id>/ratings/',timed(intelligence92.compare),name='compare92'),
+    path('title/<str:kind>/<int:tmdb_id>/related/',timed(discovery54.related),name='related'),
+    path('premiere/',timed(premiere60.premiere),name='premiere'),
+    path('premiere/vote/',premiere60.ballot,name='premiere_ballot'),
+    path('premiere/unfollow/<int:pk>/',premiere60.unfollow,name='premiere_unfollow'),
+    path('explore/',timed(views.explore),name='explore'),
+    path('shelves/<str:name>/',timed(views.shelves),name='shelves'),
+    path('profile-art/',views.profile_art,name='profile_art'),
+    path('home-art/',views.home_art,name='home_art'),
+    path('suggestions/',timed(views.suggestions),name='suggestions'),
+    path('person/<int:person_id>/',timed(views.person),name='person'),
+    path('journey/',views.journey,name='journey'),
+    path('credits/',views.credits,name='credits'),
+    path('title/<str:kind>/<int:tmdb_id>/',timed(views.detail),name='detail'),
+    path('title/<str:kind>/<int:tmdb_id>/save/',views.save_title,name='save'),
+    path('tv/<int:tmdb_id>/season/<int:season>/episode/<int:episode>/',views.log_episode,name='episode'),
+    path('title/<str:kind>/<int:tmdb_id>/review/',reviews.save_review,name='review'),
+    path('title/<str:kind>/<int:tmdb_id>/review/delete/',reviews.delete_review,name='delete_review'),
+    path('remove/<int:pk>/',views.remove,name='remove'),
+]

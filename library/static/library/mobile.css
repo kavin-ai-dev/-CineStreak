@@ -1,0 +1,26 @@
+/* Separate mobile artwork from the variable-height content area. */
+@media(max-width:700px){
+  body:has(.cinematic-detail)>.header{position:relative;background:#101015;border-bottom:1px solid #ffffff15}
+  body:has(.cinematic-detail) .account-main{padding-top:10px}
+  body:has(.cinematic-detail) .library-nav{position:relative;inset:auto;margin:0 0 12px}
+  .library-nav{flex-wrap:wrap;gap:6px;margin-bottom:12px}.library-nav a{min-height:40px;display:inline-flex;align-items:center;padding:7px 10px}
+  .cinematic-detail{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:14px;min-height:0;padding:20px max(16px,4vw) 30px;margin-bottom:20px;--phone-art-height:clamp(180px,56.25vw,395px);color:#f6f3f2}
+  .cinematic-detail:has(>.cinematic-art){padding-top:calc(var(--phone-art-height) - 32px)}
+  .cinematic-detail>.cinematic-art{inset:0 0 auto;height:var(--phone-art-height);background:#101015}
+  .cinematic-detail>.cinematic-art img{width:100%;height:100%;margin:0;object-fit:contain;object-position:center center;opacity:1;animation:none!important;transform:none!important}
+  .cinematic-detail>.cinematic-art:after{background:linear-gradient(0deg,#101015 0%,#101015a0 13%,transparent 50%)}
+  .cinematic-detail>.cs-motion-toggle{display:none}
+  .cinematic-detail .lib-poster{max-width:104px;margin:0;box-shadow:0 6px 20px #0008}
+  .cinematic-detail h1{font-size:clamp(32px,9vw,56px);margin-bottom:12px;line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+  .cinematic-detail .lib-summary p{max-height:none;overflow:visible;line-height:1.6}
+  .cinematic-detail .cinema-facts{gap:6px}.cinema-facts>span,.imdb-link{font-size:12px;padding:6px 8px}
+  .cinematic-detail .lib-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}.cinematic-detail .lib-actions button{min-height:44px;padding:10px 8px}
+  .cinematic-detail .lib-actions button:last-child:nth-child(3){grid-column:1/-1}
+  .person-hero:has(>.cinematic-art){padding-top:20px}.person-hero>.cinematic-art{height:240px;opacity:.18;filter:blur(12px)}.person-hero .person-photo{max-width:156px;align-self:start}.person-hero .person-bio{max-height:none;overflow:visible}
+  .cs-stage{min-height:0;margin-top:0;padding:clamp(190px,56vw,390px) max(16px,4vw) 24px}.cs-stage .cs-scene{inset:0 0 auto;height:clamp(180px,56.25vw,395px)}.cs-stage .cs-scene img{object-fit:contain;object-position:center;animation:none!important;transform:none!important}.cs-stage .cs-scene:after{background:linear-gradient(0deg,#101015,transparent 55%)}.cs-stage .cs-motion-toggle{display:none}.cs-stage h1{font-size:clamp(36px,10vw,62px);line-height:1.08}
+  .lib-search input,.lib-actions select,.cs-filter-grid select{font-size:16px}.lib-search button{min-height:44px}.search-suggestions{max-height:min(330px,45svh)}
+  .cs-rail-card{flex-basis:clamp(116px,32vw,170px)}.cast-row,.cs-rail{scroll-snap-type:x proximity}.cs-rail-card{scroll-snap-align:start}
+  .lib-episode-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr))}.lib-episode{min-height:56px}
+  .cs-provider-panel,.cs-filter{padding:16px}.cs-providers span{max-width:100%;overflow-wrap:anywhere}
+  .lib-credit{margin-top:30px}
+}

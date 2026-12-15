@@ -1,0 +1,1 @@
+<a class="cs54-title" href="{% url 'library:detail' item.kind item.tmdb_id %}?quick=1">{% if item.poster %}<img src="{{ item.poster }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% else %}<span class="cs54-noart">No artwork</span>{% endif %}<strong>{{ item.title }}</strong><small>{{ item.year }}</small></a>

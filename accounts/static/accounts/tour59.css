@@ -1,0 +1,23 @@
+/* A focused, keyboard-accessible welcome guide. */
+.cs59-tour { color: #f7f3ef; background: #171923; border: 1px solid #45404b; border-radius: 24px; width: min(520px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto; box-shadow: 0 24px 100px #0008; }
+.cs59-tour::backdrop { background: #090a12b8; backdrop-filter: blur(6px); }
+.cs59-tour-art { min-height: 130px; display: flex; align-items: end; justify-content: space-between; padding: 22px; background: radial-gradient(ellipse at 85% 20%, #a04e3b, transparent 60%), linear-gradient(140deg,#403043,#141522); }
+.cs59-tour-art span { font-size: clamp(50px,12vw,88px); line-height: .9; font-weight: 800; color: #ffd0ac; }
+.cs59-tour-art small { font-size: .68rem; letter-spacing: .16em; color: #ffe5d4; }
+.cs59-tour-body { padding: clamp(18px,5vw,30px); }
+.cs59-tour-body h2 { font-size: clamp(1.4rem,5vw,2rem); line-height: 1.18; margin: .4rem 0 .8rem; }
+.cs59-tour-body p { color: #ded7d6; line-height: 1.65; }
+.cs59-tour-body .eyebrow { color: #ffb887; }
+.cs59-tour-progress { height: 5px; background: #393944; border-radius: 5px; margin: 20px 0; overflow: hidden; }
+.cs59-tour-progress span { display: block; width: 16.67%; height: 100%; background: #ffac77; }
+.cs59-tour-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.cs59-tour-actions button { cursor:pointer; padding: 9px 12px; color: #f7f3ef; background: transparent; border: 1px solid #68616b; border-radius: 10px; font: inherit; }
+.cs59-tour-actions button[data-tour-skip] { margin-right: auto; border:0; }
+.cs59-tour-actions button[data-tour-next] { color:#19151a; background:#ffb47e; border-color: #ffb47e; font-weight:700; }
+.cs59-tour-actions button:disabled { opacity:.45; cursor:default; }
+.cs59-tour button:focus-visible,.cs59-guide-link:focus-visible { outline: 2px solid #ffb47e; outline-offset: 3px; }
+.cs59-guide-link { color: inherit; text-align:left; font:inherit; border:0; background:none; cursor:pointer; padding: 8px 0; }
+.cs59-related-group { margin-top: 1.25rem; }
+.cs59-related-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:.6rem; }
+.cs59-related-head h3 { margin:0; font-size:1.1rem; }
+.cs59-related-head a { font-size:.85rem; text-decoration:underline; }
