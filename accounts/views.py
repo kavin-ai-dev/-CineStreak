@@ -1,6 +1,5 @@
 from django.contrib.auth import login
 from django.conf import settings
-from django.http import HttpResponseForbidden
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.shortcuts import redirect, render
@@ -17,7 +16,7 @@ def register(request):
     if request.user.is_authenticated:
         return redirect('accounts:dashboard')
     if not getattr(settings,'CINESTREAK_OPEN_REGISTRATION',True):
-        return HttpResponseForbidden('Registration is closed for this private beta.')
+        return render(request, 'accounts/registration_closed99.html', status=403)
     form = RegisterForm(request.POST if request.method == 'POST' else None)
     if request.method == 'POST' and form.is_valid():
         with transaction.atomic():

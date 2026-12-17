@@ -17,7 +17,7 @@
   <div class="shell nav">
     <div class="cs-brand-group">{% include 'accounts/settings_menu.html' %}<a class="brand" href="#main" aria-label="CineStreak home"><span class="brand-icon" aria-hidden="true">▰</span>cine<span>streak.</span></a></div>
     <nav aria-label="Main navigation"><a href="#streak">Streak</a><a href="#journey">Journey</a><a href="#circle">Circle</a></nav>
-    {% if user.is_authenticated %}<a class="nav-cta" href="{% url 'accounts:dashboard' %}">My cinema space ↗</a>{% else %}<a class="nav-cta" href="{% url 'accounts:register' %}">Join CineStreak ↗</a>{% endif %}
+    {% if user.is_authenticated %}<a class="nav-cta" href="{% url 'accounts:dashboard' %}">My cinema space ↗</a>{% else %}<a class="nav-cta" href="{% url 'accounts:login' %}">Sign in ↗</a>{% endif %}
   </div>
 {% include 'core/navigation961.html' %}</header>
 <main id="main" class="shell">
@@ -27,7 +27,7 @@
       <h1 id="hero-title">More than<br>just <em>movies.</em></h1>
       <p class="hero-desc">Every story stays with you. Build your cinema identity, keep your streak alive and discover what your friends love.</p>
       <div class="hero-actions"><a class="button primary" href="#streak">Explore your streak <span aria-hidden="true">↗</span></a><a class="subtle-link" href="#circle">Find your circle <span aria-hidden="true">↓</span></a></div>
-      <p class="small-note">Product preview · No account needed to explore.</p>
+      {% if not user.is_authenticated %}<div class="hero-actions" style="margin-top:18px"><a class="button primary" href="{% url 'accounts:login' %}">Sign in to CineStreak <span aria-hidden="true">↗</span></a>{% if registration_open %}<a class="subtle-link" href="{% url 'accounts:register' %}">Create an account</a>{% endif %}</div>{% if not registration_open %}<p class="small-note">Private beta · Existing members can sign in. New accounts are invitation-only for now.</p>{% endif %}{% endif %}<p class="small-note">Product preview · No account needed to explore.</p>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="film-frame frame-back"><div class="frame-image image-orbit"></div><span>01 / THE UNKNOWN</span></div>
@@ -70,6 +70,6 @@
     </div>
   </section>
 </main>
-<footer class="shell footer"><span class="brand">cine<span>streak.</span></span><p>Made for the love of stories.</p><span>Development preview · v0.3.4 · <a href="{% url 'library:credits' %}">TMDB credits</a></span><a class="pwa96-footer-link" href="{% url 'core:pwa_install' %}">Install CineStreak</a></footer>
+<footer class="shell footer"><span class="brand">cine<span>streak.</span></span><p>Made for the love of stories.</p><span>Cloud beta · v0.9.9 · <a href="{% url 'library:credits' %}">TMDB credits</a></span><a class="pwa96-footer-link" href="{% url 'core:pwa_install' %}">Install CineStreak</a></footer>
 </body>
 </html>

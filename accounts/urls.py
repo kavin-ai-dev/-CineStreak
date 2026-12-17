@@ -22,7 +22,7 @@ urlpatterns = [
     path('community/<int:pk>/action/', community56.post_action, name='post_action'),
     path('register/', views.register, name='register'),
     path('login/', auth_views.LoginView.as_view(template_name='accounts/login.html', redirect_authenticated_user=True, next_page=reverse_lazy('accounts:dashboard')), name='login'),
-    path('logout/', auth_views.LogoutView.as_view(next_page='/'), name='logout'),
+    path('logout/', auth_views.LogoutView.as_view(next_page=reverse_lazy('accounts:login')), name='logout'),
     path('dashboard/', views.dashboard, name='dashboard'),
     path('profile/art/', watching92.choose_art, name='choose_art92'),
     path('circle/', social.circle, name='circle'),

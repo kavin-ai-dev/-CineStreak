@@ -48,7 +48,7 @@ class AccountTests(TestCase):
     def test_logout_requires_post_and_login_works(self):
         self.register()
         self.assertEqual(self.client.get(reverse('accounts:logout')).status_code, 405)
-        self.assertRedirects(self.client.post(reverse('accounts:logout')), '/')
+        self.assertRedirects(self.client.post(reverse('accounts:logout')), reverse('accounts:login'))
         self.assertRedirects(self.client.post(reverse('accounts:login'), {'username':'cinefan', 'password':self.password}), reverse('accounts:dashboard'))
 
     def test_home_has_account_link(self):
