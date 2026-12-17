@@ -3,7 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Max
-from django.http import Http404, HttpResponseBadRequest
+from django.http import Http404, HttpResponseBadRequest, JsonResponse
+from django.utils import timezone
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods
@@ -25,11 +26,21 @@ def inbox(request):
     return render(request, 'accounts/chat70_inbox.html', {'page':page,'rows':rows})
 
 
+def live_snapshot(pair, user):
+    # Bounded window, same ordering as the paginated HTML history.
+    rows = list(pair.chat_messages.select_related('sender')[:41])
+    return JsonResponse({'messages': [
+        {'id': item.pk, 'sender': item.sender.username, 'mine': item.sender_id == user.pk,
+         'body': item.body, 'time': timezone.localtime(item.created_at).strftime('%d %b, %H:%M')}
+        for item in reversed(rows[:40])], 'has_older': len(rows) > 40})
+
+
 @login_required(login_url='accounts:login')
 @never_cache
 @require_http_methods(['GET','POST'])
 def thread(request, pk):
     # Authorization is checked on every read and every write, not just in the UI.
+    live = request.GET.get('live') == '1'
     if request.method == 'POST':
         body = request.POST.get('body','').strip()
         if not body or len(body) > 1000:
@@ -37,8 +48,12 @@ def thread(request, pk):
         with transaction.atomic():
             pair = get_object_or_404(accepted_connections(request.user).select_for_update(), pk=pk)
             CinemaMessage.objects.create(friendship=pair, sender=request.user, body=body)
+            if live:
+                return live_snapshot(pair, request.user)
         return redirect('accounts:chat_thread', pk=pk)
     pair = get_object_or_404(accepted_connections(request.user).select_related('low','high'), pk=pk)
+    if live:
+        return live_snapshot(pair, request.user)
     other = pair.high if pair.low_id == request.user.pk else pair.low
     page = Paginator(pair.chat_messages.select_related('sender'), 40).get_page(request.GET.get('page'))
     return render(request,'accounts/chat70_thread.html',{'pair':pair,'other':other,'page':page,'chat_rows':list(reversed(list(page)))})

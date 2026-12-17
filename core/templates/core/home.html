@@ -10,7 +10,7 @@
   <title>CineStreak — Your cinema. Your story.</title>
   <link rel="stylesheet" href="{% static 'core/style.css' %}">
   <script src="{% static 'core/home.js' %}" defer></script>
-<link rel="stylesheet" href="{% static 'library/experience.css' %}"><script src="{% static 'library/art.js' %}" defer></script><link rel="stylesheet" href="{% static 'accounts/phase6.css' %}"><script defer src="{% static 'accounts/phase6.js' %}"></script>{% include 'core/pwa_head96.html' %}</head>
+<link rel="stylesheet" href="{% static 'library/experience.css' %}"><script src="{% static 'library/art.js' %}" defer></script><link rel="stylesheet" href="{% static 'accounts/phase6.css' %}"><script defer src="{% static 'accounts/phase6.js' %}"></script>{% include 'core/pwa_head96.html' %}{% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'accounts/chat991.css' %}">{% endif %}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
@@ -70,6 +70,6 @@
     </div>
   </section>
 </main>
-<footer class="shell footer"><span class="brand">cine<span>streak.</span></span><p>Made for the love of stories.</p><span>Cloud beta · v0.9.9 · <a href="{% url 'library:credits' %}">TMDB credits</a></span><a class="pwa96-footer-link" href="{% url 'core:pwa_install' %}">Install CineStreak</a></footer>
-</body>
+<footer class="shell footer"><span class="brand">cine<span>streak.</span></span><p>Made for the love of stories.</p><span>Cloud beta · v0.9.9.1 · <a href="{% url 'library:credits' %}">TMDB credits</a></span><a class="pwa96-footer-link" href="{% url 'core:pwa_install' %}">Install CineStreak</a></footer>
+{% if user.is_authenticated %}{% include 'accounts/chat_shortcut991.html' %}{% endif %}</body>
 </html>
