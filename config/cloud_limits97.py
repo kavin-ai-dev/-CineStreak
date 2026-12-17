@@ -12,7 +12,8 @@ class CloudLimits(BetaLimits):
             return None
         login = request.method == 'POST' and (match.view_name == 'accounts:login' or (match.namespace == 'admin' and match.url_name == 'login'))
         catalogue = request.method in ('GET','HEAD') and match.namespace == 'library' and match.url_name in self.CATALOGUE
-        if not (login or catalogue):
+        sensitive = request.method == 'POST' and request.user.is_authenticated and match.view_name in ('accounts:password992', 'accounts:delete992')
+        if not (login or catalogue or sensitive):
             return None
         try:
             remote = address(request.META.get('REMOTE_ADDR',''))
@@ -20,6 +21,8 @@ class CloudLimits(BetaLimits):
                 # A proxy can serve many users; do not use unverified forwarding headers.
                 username = request.POST.get('username','').strip().casefold()[:150]
                 checks = [('login-proxy',remote,60,300),('login-name',username,12,300)]
+            elif sensitive:
+                checks = [('account-security', 'user:'+str(request.user.pk), 8, 300)]
             else:
                 identity = 'user:'+str(request.user.pk) if request.user.is_authenticated else 'proxy:'+remote
                 checks = [('catalogue',identity,180,60)]

@@ -1,9 +1,15 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
-from . import views, social, community56, network57, tour59, chat70, watch71, safety90, watching92
+from . import views, social, community56, network57, tour59, chat70, watch71, safety90, watching92, readiness992
 
 app_name = 'accounts'
 urlpatterns = [
+    path('privacy/', readiness992.privacy, name='privacy992'),
+    path('terms/', readiness992.terms, name='terms992'),
+    path('recovery/', readiness992.recovery, name='recovery992'),
+    path('account/delete/', readiness992.delete_account, name='delete992'),
+    path('password/change/', auth_views.PasswordChangeView.as_view(template_name='accounts/password992.html', success_url=reverse_lazy('accounts:password_done992')), name='password992'),
+    path('password/changed/', auth_views.PasswordChangeDoneView.as_view(template_name='accounts/password_done992.html'), name='password_done992'),
     path('safety/', safety90.blocks, name='blocks'),
     path('safety/<int:pk>/', safety90.block_action, name='block_action'),
     path('watch/<int:pk>/', watch71.plans, name='watch_plans'),

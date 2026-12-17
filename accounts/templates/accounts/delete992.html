@@ -1,0 +1,7 @@
+{% extends 'accounts/base.html' %}{% block title %}Delete your account · CineStreak{% endblock %}{% block content %}
+<section class="panel auth-panel" style="max-width:760px;margin:2rem auto;overflow-wrap:anywhere"><p class="eyebrow">CINESTREAK · PRIVATE BETA</p><h1>Delete your account</h1>
+<p><strong>This permanently deletes your active account data. It cannot be undone from CineStreak.</strong></p>
+<p>Your profile, watch history, reviews, posts, friendships, conversations and shared watch plans linked to your account will be removed from the active database. Deleting a friendship also deletes the conversation and shared plans for the other participant. Copies held by other people, hosting logs or backups may remain.</p>
+<p>To proceed, enter your current password and type DELETE. Otherwise, cancel.</p>
+<form method="post" class="account-form">{% csrf_token %}{{ form.as_p }}<button class="button primary" type="submit">Permanently delete my account</button></form><p><a href="{% url 'accounts:settings' %}">Cancel and return to settings</a></p>
+</section>{% endblock %}
