@@ -1,0 +1,34 @@
+{% extends 'accounts/base.html' %}{% load static %}
+{% block title %}About the creator · CineStreak{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'core/creator994.css' %}">
+<section class="cs994-creator" aria-labelledby="cs994-title">
+  <div class="cs994-top"><a class="cs994-back" href="{% url 'core:home' %}">← CineStreak home</a><span>THE PEOPLE BEHIND THE PIXELS / 01</span></div>
+  <div class="cs994-frame">
+    <div class="cs994-story">
+      <p class="cs994-kicker"><span></span> A CINESTREAK ORIGINAL</p>
+      <p class="cs994-overline">Meet the creator.</p>
+      <h1 id="cs994-title">{{ creator_name }}</h1>
+      <p class="cs994-role">Creator &amp; Developer of CineStreak</p>
+      <p class="cs994-intro">For the stories that stay with us.</p>
+      <p>CineStreak began with an idea: make watching films and series a shared journey, not just another checklist. From discovery and streaks to conversations with friends, the project brings that idea to life.</p>
+      <div class="cs994-actions"><a href="{% url 'core:home' %}">Explore CineStreak <span aria-hidden="true">↗</span></a><a href="{% url 'library:credits' %}">About &amp; credits</a></div>
+    </div>
+    <div class="cs994-portrait" data-creator-film>
+      {% if creator_portrait %}
+      <img class="cs994-still" src="{% static creator_portrait %}" width="780" height="1040" alt="Portrait of {{ creator_name }}" decoding="async">
+      {% if creator_video %}
+      <video class="cs994-film" data-film-src="{% static creator_video %}" muted playsinline preload="none" aria-hidden="true"></video>
+      <button type="button" class="cs994-play" data-film-toggle hidden>Play intro</button>
+      {% endif %}
+      {% else %}
+      <div class="cs994-monogram" aria-hidden="true">KP<span>.</span></div>
+      {% endif %}
+      <div class="cs994-film-shade" aria-hidden="true"></div>
+      <div class="cs994-film-caption"><span>01 / THE ORIGIN</span><strong>Behind the screen.</strong></div>
+    </div>
+  </div>
+  <div class="cs994-below"><div><p class="cs994-kicker">THE MAKING OF CINESTREAK</p><h2>Built with curiosity.<br>Shaped by cinema.</h2></div><p class="cs994-note">An independent project developed with AI assistance, shaped through hands-on testing, iteration and deployment. Made for the love of stories.</p></div>
+</section>
+<script src="{% static 'core/creator994.js' %}" defer></script>
+{% endblock %}
