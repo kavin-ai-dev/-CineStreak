@@ -2,12 +2,12 @@
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Max
+from django.db.models import Max, Count, Q
 from django.http import Http404, HttpResponseBadRequest, JsonResponse
 from django.utils import timezone
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_GET, require_http_methods
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
 from .models import CinemaMessage
 from .social import connections
 
@@ -20,7 +20,7 @@ def accepted_connections(user):
 @never_cache
 @require_GET
 def inbox(request):
-    pairs = accepted_connections(request.user).select_related('low','high').annotate(last_message=Max('chat_messages__created_at')).order_by('-last_message','-pk')
+    pairs = accepted_connections(request.user).select_related('low','high').annotate(last_message=Max('chat_messages__created_at'), unread=Count('chat_messages', filter=Q(chat_messages__read=False) & ~Q(chat_messages__sender=request.user))).order_by('-last_message','-pk')
     page = Paginator(pairs, 30).get_page(request.GET.get('page'))
     rows = [{'pair':pair, 'other':pair.high if pair.low_id == request.user.pk else pair.low} for pair in page]
     return render(request, 'accounts/chat70_inbox.html', {'page':page,'rows':rows})
@@ -57,3 +57,26 @@ def thread(request, pk):
     other = pair.high if pair.low_id == request.user.pk else pair.low
     page = Paginator(pair.chat_messages.select_related('sender'), 40).get_page(request.GET.get('page'))
     return render(request,'accounts/chat70_thread.html',{'pair':pair,'other':other,'page':page,'chat_rows':list(reversed(list(page)))})
+
+
+@login_required(login_url='accounts:login')
+@never_cache
+@require_GET
+def unread_count(request):
+    count = CinemaMessage.objects.filter(friendship__in=accepted_connections(request.user), read=False).exclude(sender=request.user).count()
+    return JsonResponse({'count':count})
+
+
+@login_required(login_url='accounts:login')
+@never_cache
+@require_POST
+def mark_read(request, pk):
+    ids = request.POST.getlist('ids')
+    if len(ids) > 40 or any(not value.isascii() or not value.isdigit() or len(value)>18 for value in ids):
+        return HttpResponseBadRequest('Invalid message list.')
+    with transaction.atomic():
+        pair = get_object_or_404(accepted_connections(request.user).select_for_update(), pk=pk)
+        CinemaMessage.objects.filter(friendship=pair, pk__in=ids, read=False).exclude(sender=request.user).update(read=True)
+    if request.POST.get('live') == '1':
+        return JsonResponse({'ok':True})
+    return redirect('accounts:chat_thread',pk=pk)

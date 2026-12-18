@@ -95,6 +95,7 @@ class CinemaMessage(models.Model):
     friendship = models.ForeignKey(Friendship, on_delete=models.CASCADE, related_name='chat_messages')
     sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='cinema_messages')
     body = models.CharField(max_length=1000)
+    read = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -128,3 +129,36 @@ class UserBlock(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     class Meta:
         constraints = [models.UniqueConstraint(fields=['blocker','blocked'], name='cs90_unique_block'), models.CheckConstraint(condition=~models.Q(blocker=models.F('blocked')), name='cs90_no_self_block')]
+
+
+class VerifiedRecoveryEmail(models.Model):
+    # Existing auth.User.email is intentionally NOT trusted or backfilled.
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='verified_recovery_email')
+    email = models.EmailField(max_length=254, unique=True)
+    verified_at = models.DateTimeField(auto_now=True)
+
+
+class RecoveryChallenge(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='+')
+    purpose = models.CharField(max_length=8, choices=[('link','Link email'),('reset','Reset password')])
+    email = models.EmailField(max_length=254)
+    nonce = models.CharField(max_length=64)
+    digest = models.CharField(max_length=64)
+    binding = models.CharField(max_length=64)
+    credential = models.CharField(max_length=64)
+    expires_at = models.DateTimeField()
+    sent_at = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+    window_started = models.DateTimeField()
+    sends = models.PositiveSmallIntegerField(default=1)
+    used = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['user','purpose'], name='cs993_challenge_purpose')]
+
+
+class RecoveryRate(models.Model):
+    # Two fixed global buckets, not one database record per supplied address.
+    key = models.CharField(max_length=32, primary_key=True)
+    window_started = models.DateTimeField()
+    hits = models.PositiveIntegerField(default=0)

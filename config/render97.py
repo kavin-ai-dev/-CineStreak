@@ -64,3 +64,11 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 2_621_440
 FILE_UPLOAD_MAX_MEMORY_SIZE = 2_621_440
 CACHES = {'default':{'BACKEND':'django.core.cache.backends.locmem.LocMemCache','LOCATION':'cinestreak-render97','OPTIONS':{'MAX_ENTRIES':256}}}
 LOGGING = {'version':1,'disable_existing_loggers':False,'handlers':{'console':{'class':'logging.StreamHandler','level':'WARNING'}},'root':{'handlers':['console'],'level':'WARNING'}}
+
+# Opt-in HTTPS email delivery. No SMTP or new dependency on Render.
+CINESTREAK_RECOVERY_ENABLED = os.environ.get('CINESTREAK_RECOVERY_ENABLED') == '1'
+CINESTREAK_RECOVERY_TRANSPORT = 'resend'
+CINESTREAK_RESEND_KEY = os.environ.get('CINESTREAK_RESEND_KEY','').strip()
+CINESTREAK_MAIL_FROM = os.environ.get('CINESTREAK_MAIL_FROM','').strip()
+if CINESTREAK_RECOVERY_ENABLED and not (CINESTREAK_RESEND_KEY and CINESTREAK_MAIL_FROM):
+    raise ImproperlyConfigured('Email recovery requires CINESTREAK_RESEND_KEY and CINESTREAK_MAIL_FROM.')
