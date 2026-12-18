@@ -1,0 +1,8 @@
+{% extends 'accounts/base.html' %}{% block title %}Join CineStreak{% endblock %}{% block content %}
+<div class="auth-cinema" data-auth-art="{% url 'library:home_art' %}" aria-hidden="true"><div class="auth-collage"></div></div>
+<div class="auth-grid"><section class="auth-intro"><p class="eyebrow"><span class="dot"></span> A NEW CHAPTER</p><h1>Make cinema<br><em>your story.</em></h1><p>Discover new stories, record your favourites and connect with fellow cinema lovers.</p><p class="auth-signature">WATCH · CONNECT · REMEMBER</p></section>
+<section class="panel auth-panel"><p class="eyebrow">PUBLIC BETA · LIMITED CAPACITY</p><h2>Create your account</h2><p>Verify your email first. It will also be used for account recovery. Codes expire in 10 minutes.</p>
+{% if notice %}<p role="status">{{ notice }}</p>{% endif %}
+<h3>1. Request a code</h3><form method="post" class="account-form">{% csrf_token %}<input type="hidden" name="action" value="send">{{ email_form.as_p }}<button class="button wide" type="submit">Send verification code</button></form>
+<h3>2. Create your cinema identity</h3><p>Use the same email and browser. <a href="{% url 'accounts:privacy992' %}">Privacy notice</a> · <a href="{% url 'accounts:terms992' %}">Beta rules</a>.</p><form method="post" class="account-form">{% csrf_token %}<input type="hidden" name="action" value="create">{{ form.as_p }}<button class="button primary wide" type="submit">Create account <span aria-hidden="true">↗</span></button></form>
+<p class="account-muted">Already a member? <a href="{% url 'accounts:login' %}">Log in</a></p></section></div>{% endblock %}

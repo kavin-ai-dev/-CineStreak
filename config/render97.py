@@ -72,3 +72,18 @@ CINESTREAK_RESEND_KEY = os.environ.get('CINESTREAK_RESEND_KEY','').strip()
 CINESTREAK_MAIL_FROM = os.environ.get('CINESTREAK_MAIL_FROM','').strip()
 if CINESTREAK_RECOVERY_ENABLED and not (CINESTREAK_RESEND_KEY and CINESTREAK_MAIL_FROM):
     raise ImproperlyConfigured('Email recovery requires CINESTREAK_RESEND_KEY and CINESTREAK_MAIL_FROM.')
+
+# Public signup is deliberately opt-in and always requires verified email.
+from django.core.validators import validate_email
+from django.core.exceptions import ValidationError
+CINESTREAK_REQUIRE_VERIFIED_SIGNUP = True
+CINESTREAK_SUPPORT_EMAIL = os.environ.get('CINESTREAK_SUPPORT_EMAIL','').strip()
+if CINESTREAK_SUPPORT_EMAIL:
+    try:
+        validate_email(CINESTREAK_SUPPORT_EMAIL)
+    except ValidationError:
+        raise ImproperlyConfigured('Set a valid public support email.') from None
+# Missing launch prerequisites keep registration closed rather than taking the site down.
+CINESTREAK_OPEN_REGISTRATION = bool(os.environ.get('CINESTREAK_PUBLIC_SIGNUP') == '1'
+    and CINESTREAK_RECOVERY_ENABLED and CINESTREAK_SUPPORT_EMAIL
+    and os.environ.get('CINESTREAK_PUBLIC_POLICY_READY') == '1')

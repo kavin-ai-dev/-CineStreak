@@ -22,7 +22,7 @@ def enabled():
 
 
 def deliver(email, code, purpose):
-    subject = 'CineStreak email verification' if purpose == 'link' else 'CineStreak password recovery'
+    subject = 'CineStreak email verification' if purpose in ('link','signup') else 'CineStreak password recovery'
     body = f'Your CineStreak code is {code}. It expires in 10 minutes. Use it only in the browser where you requested it. Never share this code. If you did not request it, ignore this email.'
     try:
         if not enabled():

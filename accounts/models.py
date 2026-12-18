@@ -162,3 +162,17 @@ class RecoveryRate(models.Model):
     key = models.CharField(max_length=32, primary_key=True)
     window_started = models.DateTimeField()
     hits = models.PositiveIntegerField(default=0)
+
+
+class SignupChallenge(models.Model):
+    # HMAC of the normalized address; pending addresses are not stored in plaintext.
+    key = models.CharField(max_length=64, primary_key=True)
+    nonce = models.CharField(max_length=64)
+    digest = models.CharField(max_length=64)
+    binding = models.CharField(max_length=64)
+    sent_at = models.DateTimeField()
+    expires_at = models.DateTimeField(db_index=True)
+    window_started = models.DateTimeField()
+    sends = models.PositiveSmallIntegerField(default=1)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    used = models.BooleanField(default=False)

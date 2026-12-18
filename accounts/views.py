@@ -17,6 +17,9 @@ def register(request):
         return redirect('accounts:dashboard')
     if not getattr(settings,'CINESTREAK_OPEN_REGISTRATION',True):
         return render(request, 'accounts/registration_closed99.html', status=403)
+    if getattr(settings,'CINESTREAK_REQUIRE_VERIFIED_SIGNUP',False):
+        from .signup995 import signup
+        return signup(request)
     form = RegisterForm(request.POST if request.method == 'POST' else None)
     if request.method == 'POST' and form.is_valid():
         with transaction.atomic():

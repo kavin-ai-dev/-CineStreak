@@ -3,4 +3,8 @@ from django.conf import settings
 
 
 def registration_context(request):
-    return {'registration_open': getattr(settings, 'CINESTREAK_OPEN_REGISTRATION', True)}
+    opened = getattr(settings, 'CINESTREAK_OPEN_REGISTRATION', True)
+    if getattr(settings, 'CINESTREAK_REQUIRE_VERIFIED_SIGNUP', False):
+        from .signup995 import available
+        opened = available()
+    return {'registration_open': opened, 'public_support_email': getattr(settings, 'CINESTREAK_SUPPORT_EMAIL', '')}
