@@ -14,7 +14,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_http_methods
 from . import mail993
-from .models import RecoveryChallenge, RecoveryRate, VerifiedRecoveryEmail
+from .models import RecoveryChallenge, RecoveryRate, VerifiedRecoveryEmail, OfflineRecoveryCodes
 
 GENERIC = 'If an eligible account has that verified address, a code may arrive shortly. Check your inbox and spam folder, or contact your beta administrator.'
 INVALID = 'The code is invalid or expired. Request a new code and use the same browser.'
@@ -196,6 +196,7 @@ def recovery(request):
                         passwords = SetPasswordForm(user, {'new_password1':reset_form.cleaned_data['new_password1'],'new_password2':reset_form.cleaned_data['new_password2']})
                         if passwords.is_valid():
                             passwords.save()
+                            OfflineRecoveryCodes.objects.filter(user=user).delete()
                             RecoveryChallenge.objects.filter(user=user).update(used=True,digest='')
                             # Old authenticated sessions fail Django's password hash check.
                             request.session.flush()

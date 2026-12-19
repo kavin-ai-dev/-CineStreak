@@ -12,7 +12,7 @@ class CloudLimits(BetaLimits):
             return None
         login = request.method == 'POST' and (match.view_name == 'accounts:login' or (match.namespace == 'admin' and match.url_name == 'login'))
         catalogue = request.method in ('GET','HEAD') and match.namespace == 'library' and match.url_name in self.CATALOGUE
-        sensitive = request.method == 'POST' and request.user.is_authenticated and match.view_name in ('accounts:password992', 'accounts:delete992', 'accounts:email993')
+        sensitive = request.method == 'POST' and request.user.is_authenticated and match.view_name in ('accounts:password992', 'accounts:delete992', 'accounts:email993', 'accounts:codes997')
         chat = None
         if request.user.is_authenticated:
             if match.view_name == 'accounts:chat_thread':

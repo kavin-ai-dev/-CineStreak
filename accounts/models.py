@@ -176,3 +176,8 @@ class SignupChallenge(models.Model):
     sends = models.PositiveSmallIntegerField(default=1)
     attempts = models.PositiveSmallIntegerField(default=0)
     used = models.BooleanField(default=False)
+
+
+class OfflineRecoveryCodes(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='offline_recovery_codes')
+    digests = models.JSONField(default=list)

@@ -87,3 +87,17 @@ if CINESTREAK_SUPPORT_EMAIL:
 CINESTREAK_OPEN_REGISTRATION = bool(os.environ.get('CINESTREAK_PUBLIC_SIGNUP') == '1'
     and CINESTREAK_RECOVERY_ENABLED and CINESTREAK_SUPPORT_EMAIL
     and os.environ.get('CINESTREAK_PUBLIC_POLICY_READY') == '1')
+
+# Alternative public beta: no email dependency, but require real Turnstile keys and policy readiness.
+CINESTREAK_CODE_SIGNUP = os.environ.get('CINESTREAK_CODE_SIGNUP') == '1'
+CINESTREAK_TURNSTILE_SITEKEY = os.environ.get('CINESTREAK_TURNSTILE_SITEKEY', '').strip()
+CINESTREAK_TURNSTILE_SECRET = os.environ.get('CINESTREAK_TURNSTILE_SECRET', '').strip()
+CINESTREAK_TURNSTILE_HOSTNAME = host
+if CINESTREAK_CODE_SIGNUP:
+    # Cloudflare dummy keys must never open production signup.
+    real_keys = (CINESTREAK_TURNSTILE_SITEKEY and CINESTREAK_TURNSTILE_SECRET
+        and not re.match(r'^[123]x0{10,}', CINESTREAK_TURNSTILE_SITEKEY)
+        and not re.match(r'^[123]x0{10,}', CINESTREAK_TURNSTILE_SECRET))
+    CINESTREAK_OPEN_REGISTRATION = bool(os.environ.get('CINESTREAK_PUBLIC_SIGNUP') == '1'
+        and os.environ.get('CINESTREAK_PUBLIC_POLICY_READY') == '1'
+        and CINESTREAK_SUPPORT_EMAIL and real_keys)

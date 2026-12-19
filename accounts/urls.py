@@ -1,11 +1,14 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
-from . import views, social, community56, network57, tour59, chat70, watch71, safety90, watching92, readiness992, recovery993
+from . import views, social, community56, network57, tour59, chat70, watch71, safety90, watching92, readiness992, recovery993, codes997
 
 app_name = 'accounts'
 urlpatterns = [
     path('privacy/', readiness992.privacy, name='privacy992'),
     path('terms/', readiness992.terms, name='terms992'),
+    path('recovery/codes/', codes997.reset, name='reset_codes997'),
+    path('recovery/codes/done/', codes997.reset_done, name='reset_done997'),
+    path('account/recovery-codes/', codes997.manage_codes, name='codes997'),
     path('recovery/', recovery993.recovery, name='recovery992'),
     path('recovery/done/', recovery993.reset_done, name='reset_done993'),
     path('account/email/', recovery993.link_email, name='email993'),
