@@ -3,9 +3,7 @@
   const interval=15*60*1000; let active=false,lastAttempt=0,loaded=false,lastHTML='';
   function visible(){const r=host.getBoundingClientRect();return !document.hidden&&!host.closest('[hidden]')&&r.bottom>0&&r.top<innerHeight;}
   async function load(){if(active)return;active=true;lastAttempt=Date.now();try{
-    const res=await (window.csRead || fetch)(host.dataset.url,{headers:{Accept:'text/html'},cache:'no-store'});
-    if(!res.ok||res.redirected)throw Error();
-    const html=await res.text();
+    const html=await window.csBoundedRead(host.dataset.url,{headers:{Accept:'text/html'},cache:'no-store'},async res=>{if(!res.ok||res.redirected)throw Error();return res.text();});
     if(loaded&&html.includes('Daily picks are not available'))return;
     if(html!==lastHTML){const doc=new DOMParser().parseFromString(html,'text/html');host.replaceChildren(...doc.body.childNodes);lastHTML=html;}
     loaded=true;

@@ -44,6 +44,11 @@
         stopped=true; clearTimeout(timer); list.replaceChildren(); button.disabled=true;
         say('Conversation unavailable or session expired. Return to Messages or sign in again.'); throw Error('Access ended');
       }
+      if (response.status === 429) {
+        const error = Error('Rate limited');
+        error.rateLimited = true;
+        throw error;
+      }
       if (!response.ok) throw Error('Request failed');
       return await response.json();
     } finally { clearTimeout(timeout); }
@@ -61,7 +66,7 @@
     e.preventDefault(); if (sending || stopped || !input.value.trim()) return;
     const body=input.value; const data=new FormData(form); sending=true; generation++; clearTimeout(timer); button.disabled=true; input.readOnly=true; say('Sending…');
     try { const result=await request({method:'POST',body:data}); if(!stopped){draw(result,true);input.value='';uncertain=false;say('Sent · live chat is on.');delay=6000;failures=0;} }
-    catch (_) { if(!stopped){uncertain=true;say('Send not confirmed. Check the conversation before retrying; your draft is kept.');} }
+    catch (error) { if(!stopped){uncertain=true;say(error.rateLimited?'Message rate limit reached. Your draft is kept; try again shortly.':'Send not confirmed. Check the conversation before retrying; your draft is kept.');} }
     finally { sending=false; input.readOnly=false; if(!stopped){button.disabled=false;input.focus();schedule(1000);} }
   });
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) clearTimeout(timer); else schedule(0); });

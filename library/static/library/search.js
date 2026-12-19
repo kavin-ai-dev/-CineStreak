@@ -41,15 +41,18 @@
       const work = async () => {
       try {
         const url = new URL(root.dataset.suggestUrl, location.href); url.searchParams.set('q', q);
-        const response = await fetch(url, {headers: {'Accept':'application/json'}});
-        if (response.redirected) throw new Error('Sign in again to search.');
-        const data = await response.json();
-        if (response.ok && Array.isArray(data.results)) { window.csRememberCatalog?.(data.results); }
+        const {response, data} = await window.csBoundedRead(url, {headers: {'Accept':'application/json'}}, async response => {
+          if (response.redirected) throw new Error('Sign in again to search.');
+          if (response.status === 429) return {response, data:{error:'Too many searches. Please try again shortly.'}};
+          const data = await response.json();
+          if (response.ok && !Array.isArray(data.results)) throw new Error('Invalid search response');
+          return {response, data};
+        }, 12000, false);
+        if (response.ok) { window.csRememberCatalog?.(data.results); }
         if (generation !== id) return;
         if (!response.ok) { if(lastRows.length){show(lastRows,true);status.textContent='Showing saved matches. Live search is temporarily unavailable.';panel.lastElementChild.textContent='Saved matches · live search unavailable';}else message(data.error || 'Search unavailable. Try again.'); return; }
         if (memo.size >= 40) memo.delete(memo.keys().next().value);
         memo.set(key, {rows:data.results, time:Date.now()}); if(data.results.length || !candidates.length) show(data.results); else {show(candidates,true); panel.lastElementChild.textContent='Saved matches · no live matches returned';}
-        window.csRememberCatalog?.(data.results);
       } catch (error) {
         if (generation === id && error.name !== 'AbortError') {if(lastRows.length){show(lastRows,true);panel.lastElementChild.textContent='Saved matches · live search unavailable';}else message('Connection interrupted. Press Search to retry.');}
       }

@@ -13,7 +13,18 @@ class CloudLimits(BetaLimits):
         login = request.method == 'POST' and (match.view_name == 'accounts:login' or (match.namespace == 'admin' and match.url_name == 'login'))
         catalogue = request.method in ('GET','HEAD') and match.namespace == 'library' and match.url_name in self.CATALOGUE
         sensitive = request.method == 'POST' and request.user.is_authenticated and match.view_name in ('accounts:password992', 'accounts:delete992', 'accounts:email993')
-        if not (login or catalogue or sensitive):
+        chat = None
+        if request.user.is_authenticated:
+            if match.view_name == 'accounts:chat_thread':
+                if request.method == 'POST':
+                    chat = ('chat-send', 30, 60)
+                elif request.method == 'GET':
+                    chat = ('chat-read', 90, 60)
+            elif match.view_name == 'accounts:unread993' and request.method == 'GET':
+                chat = ('chat-read', 90, 60)
+            elif match.view_name == 'accounts:read993' and request.method == 'POST':
+                chat = ('chat-mark', 60, 60)
+        if not (login or catalogue or sensitive or chat):
             return None
         try:
             remote = address(request.META.get('REMOTE_ADDR',''))
@@ -23,6 +34,9 @@ class CloudLimits(BetaLimits):
                 checks = [('login-proxy',remote,60,300),('login-name',username,12,300)]
             elif sensitive:
                 checks = [('account-security', 'user:'+str(request.user.pk), 8, 300)]
+            elif chat:
+                bucket, maximum, seconds = chat
+                checks = [(bucket, 'user:'+str(request.user.pk), maximum, seconds)]
             else:
                 identity = 'user:'+str(request.user.pk) if request.user.is_authenticated else 'proxy:'+remote
                 checks = [('catalogue',identity,180,60)]
