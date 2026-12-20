@@ -1,1 +1,10 @@
-{% extends 'accounts/base.html' %}{% block title %}Save your recovery codes{% endblock %}{% block content %}<section class="panel auth-panel" style="max-width:760px;margin:2rem auto;overflow-wrap:anywhere"><p class="eyebrow">YOUR ACCOUNT · PRIVATE</p><h1>Save your recovery codes</h1><p>Keep these codes somewhere secure, such as a password manager. They are displayed only now. Do not share them with anyone, including support.</p><ul>{% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul><p>Any one code can reset your password once. After a successful reset, all five codes are revoked. Sign in with your new password and generate a fresh set in Settings. If you lose your password and all codes, recovery may be impossible.</p><p><a class="button primary wide" href="{% url 'accounts:dashboard' %}">I have saved my codes · Continue</a></p></section>{% endblock %}
+{% extends 'accounts/base.html' %}{% load static %}{% block title %}Save your recovery codes{% endblock %}{% block content %}
+<section class="panel auth-panel cs998-codes" data-private-codes998>
+<p class="eyebrow">YOUR ACCOUNT · PRIVATE</p><h1>Save your recovery codes</h1>
+<p>These codes are shown only now. Save them in a password manager or another secure location you can access if you forget your password. Never share them, even with support.</p>
+<ul class="cs998-code-list">{% for code in codes %}<li><code data-recovery-code998>{{ code }}</code></li>{% endfor %}</ul>
+<button class="nav-cta" type="button" data-download-codes998 hidden>Download private recovery codes (.txt)</button>
+<p class="account-muted">A downloaded file contains secret codes in plain text. Move it to secure storage and delete unprotected copies. Do not send it to anyone.</p>
+<p>Any one code can reset your password. A successful reset revokes all five codes. Sign in and generate a fresh set after resetting. If you lose your password and all codes, recovery may be impossible.</p>
+<p><a class="button primary wide" href="{% url 'accounts:dashboard' %}">I have saved my codes · Continue</a></p>
+</section><script src="{% static 'accounts/codes998.js' %}" defer></script>{% endblock %}
