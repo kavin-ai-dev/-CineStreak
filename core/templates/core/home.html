@@ -10,7 +10,7 @@
   <title>CineStreak — Your cinema. Your story.</title>
   <link rel="stylesheet" href="{% static 'core/style.css' %}">
   <script src="{% static 'core/home.js' %}" defer></script>
-<link rel="stylesheet" href="{% static 'library/experience.css' %}"><script src="{% static 'library/art.js' %}" defer></script><link rel="stylesheet" href="{% static 'accounts/phase6.css' %}"><script defer src="{% static 'accounts/phase6.js' %}"></script>{% include 'core/pwa_head96.html' %}{% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'accounts/chat991.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'core/feedback998.css' %}?v=998"></head>
+<link rel="stylesheet" href="{% static 'library/experience.css' %}"><script src="{% static 'library/art.js' %}" defer></script><link rel="stylesheet" href="{% static 'accounts/phase6.css' %}"><script defer src="{% static 'accounts/phase6.js' %}"></script>{% include 'core/pwa_head96.html' %}{% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'accounts/chat991.css' %}">{% endif %}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
@@ -27,7 +27,7 @@
       <h1 id="hero-title">More than<br>just <em>movies.</em></h1>
       <p class="hero-desc">Every story stays with you. Build your cinema identity, keep your streak alive and discover what your friends love.</p>
       <div class="hero-actions"><a class="button primary" href="#streak">Explore your streak <span aria-hidden="true">↗</span></a><a class="subtle-link" href="#circle">Find your circle <span aria-hidden="true">↓</span></a></div>
-      {% if not user.is_authenticated %}<div class="hero-actions" style="margin-top:18px"><a class="button primary" href="{% url 'accounts:login' %}">Sign in to CineStreak <span aria-hidden="true">↗</span></a>{% if registration_open %}<a class="subtle-link" href="{% url 'accounts:register' %}">Create an account</a>{% endif %}</div>{% if not registration_open %}<p class="small-note">Private beta · Existing members can sign in. New accounts are invitation-only for now.</p>{% endif %}{% endif %}<p class="small-note">Guest preview · All sample activity below is illustrative.</p>
+      {% if not user.is_authenticated %}<div class="hero-actions" style="margin-top:18px"><a class="button primary" href="{% url 'accounts:login' %}">Sign in to CineStreak <span aria-hidden="true">↗</span></a>{% if registration_open %}<a class="subtle-link" href="{% url 'accounts:register' %}">Create an account</a>{% endif %}</div>{% if not registration_open %}<p class="small-note">Private beta · Existing members can sign in. New accounts are invitation-only for now.</p>{% endif %}{% endif %}<p class="small-note">Product preview · No account needed to explore.</p>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="film-frame frame-back"><div class="frame-image image-orbit"></div><span>01 / THE UNKNOWN</span></div>
@@ -35,10 +35,10 @@
       <div class="art-tag"><span class="tag-spark">✦</span><span>Good stories.<br><strong>Better together.</strong></span></div>
     </div>
   </section>
-  <div class="section-top"><div><p class="eyebrow">THE DAILY CUT</p><h2>Your cinema, in motion.</h2></div><span class="preview-label">DEMO · NOT PERSONAL DATA</span></div>
+  <div class="section-top"><div><p class="eyebrow">THE DAILY CUT</p><h2>Your cinema, in motion.</h2></div><span class="preview-label">INTERACTIVE PREVIEW</span></div>
   <div class="dashboard">
     <section class="panel streak-panel" id="streak" aria-labelledby="streak-title">
-      <div class="panel-top"><span class="section-kicker">01 / SAMPLE STREAK</span><span class="pill" id="streak-status">Today is open</span></div>
+      <div class="panel-top"><span class="section-kicker">01 / YOUR STREAK</span><span class="pill" id="streak-status">Today is open</span></div>
       <div class="streak-main">
         <div class="flame-wrap" aria-hidden="true"><svg viewBox="0 0 100 120" width="84" height="100"><defs><linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd28a"/><stop offset=".55" stop-color="#ff8a48"/><stop offset="1" stop-color="#ea472e"/></linearGradient></defs><path fill="url(#fire)" d="M53 5C59 30 89 43 90 73c1 26-17 43-40 43S8 98 9 75c1-19 13-31 20-44 1 13 7 17 10 12C48 28 53 17 53 5Z"/><path fill="#ffe6a9" d="M51 66c3 13 17 20 17 33 0 10-8 17-18 17-11 0-19-7-19-17 0-11 13-21 20-33Z"/></svg></div>
         <div><h2 id="streak-title"><span id="streak-count">28</span><span class="days"> days</span></h2><p id="streak-message" aria-live="polite">One small cinema moment today.</p></div>
@@ -70,6 +70,6 @@
     </div>
   </section>
 </main>
-<footer class="shell footer"><span class="brand">cine<span>streak.</span></span><p>Made for the love of stories. · <a href="{% url 'core:about_creator' %}">About the creator</a></p><span>Cloud beta · v0.9.9.8 · <a href="{% url 'library:credits' %}">TMDB credits</a></span><a class="pwa96-footer-link" href="{% url 'core:pwa_install' %}">Install CineStreak</a><span><a href="{% url 'accounts:privacy992' %}">Privacy notice</a> · <a href="{% url 'accounts:terms992' %}">Beta rules</a></span></footer>
+<footer class="shell footer"><span class="brand">cine<span>streak.</span></span><p>Made for the love of stories. · <a href="{% url 'core:about_creator' %}">About the creator</a></p><span>Cloud beta · v0.9.9.7 · <a href="{% url 'library:credits' %}">TMDB credits</a></span><a class="pwa96-footer-link" href="{% url 'core:pwa_install' %}">Install CineStreak</a><span><a href="{% url 'accounts:privacy992' %}">Privacy notice</a> · <a href="{% url 'accounts:terms992' %}">Beta rules</a></span></footer>
 {% if user.is_authenticated %}{% include 'accounts/chat_shortcut991.html' %}{% endif %}</body>
 </html>
